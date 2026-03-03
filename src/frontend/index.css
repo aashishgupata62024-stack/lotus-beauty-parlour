@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================
+   Lotus Beauty Parlour — Design Tokens
+   Palette: rose-pink, deep magenta, soft blush
+   Typography: Fraunces (display/serif) + Instrument Serif (body)
+   ========================================================= */
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/assets/fonts/InstrumentSerif.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 1rem;
+
+    /* Rose-pink beauty palette */
+    --background: 0.96 0.02 355;          /* soft blush pink */
+    --foreground: 0.28 0.05 340;          /* deep rose-brown */
+    --card: 0.99 0.01 355;               /* near-white with blush tint */
+    --card-foreground: 0.28 0.05 340;
+    --popover: 0.99 0.01 355;
+    --popover-foreground: 0.28 0.05 340;
+
+    /* Primary: deep rose magenta */
+    --primary: 0.42 0.17 345;            /* #b43160 equivalent */
+    --primary-foreground: 0.99 0 0;
+
+    /* Secondary: mid rose */
+    --secondary: 0.94 0.04 355;          /* very light blush */
+    --secondary-foreground: 0.42 0.17 345;
+
+    /* Muted */
+    --muted: 0.92 0.03 355;
+    --muted-foreground: 0.56 0.06 345;
+
+    /* Accent: vivid rose CTA #d6336c */
+    --accent: 0.52 0.19 352;
+    --accent-foreground: 0.99 0 0;
+
+    /* Destructive */
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    /* Borders */
+    --border: 0.88 0.06 350;
+    --input: 0.88 0.06 350;
+    --ring: 0.52 0.19 352;
+
+    /* Chart colors */
+    --chart-1: 0.52 0.19 352;
+    --chart-2: 0.42 0.17 345;
+    --chart-3: 0.65 0.14 355;
+    --chart-4: 0.75 0.10 340;
+    --chart-5: 0.85 0.06 350;
+
+    /* Sidebar */
+    --sidebar: 0.96 0.02 355;
+    --sidebar-foreground: 0.28 0.05 340;
+    --sidebar-primary: 0.42 0.17 345;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.92 0.04 355;
+    --sidebar-accent-foreground: 0.42 0.17 345;
+    --sidebar-border: 0.88 0.06 350;
+    --sidebar-ring: 0.52 0.19 352;
+
+    /* Custom lotus tokens */
+    --lotus-deep: 0.42 0.17 345;         /* #b43160 */
+    --lotus-mid: 0.48 0.18 350;          /* #cc3366 */
+    --lotus-cta: 0.52 0.19 352;          /* #d6336c */
+    --lotus-blush: 0.96 0.025 355;       /* #ffe6f0 */
+    --lotus-card: 0.995 0.008 355;       /* rgba(255,242,247,0.95) */
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Instrument Serif", Georgia, serif;
+  }
+}
+
+/* Lotus-specific utility classes */
+@layer utilities {
+  .font-script {
+    font-family: "Fraunces", Georgia, serif;
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+    font-optical-sizing: auto;
+  }
+
+  .text-lotus-deep {
+    color: oklch(var(--lotus-deep));
+  }
+
+  .text-lotus-mid {
+    color: oklch(var(--lotus-mid));
+  }
+
+  .bg-lotus-cta {
+    background-color: oklch(var(--lotus-cta));
+  }
+
+  .bg-lotus-blush {
+    background-color: oklch(var(--lotus-blush));
+  }
+
+  .border-lotus-cta {
+    border-color: oklch(var(--lotus-cta));
+  }
+
+  /* Petal gradient background */
+  .lotus-page-bg {
+    background: oklch(var(--lotus-blush));
+    background-image:
+      radial-gradient(ellipse 80% 60% at 20% 0%, oklch(0.9 0.06 345 / 0.5) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 100%, oklch(0.88 0.08 355 / 0.4) 0%, transparent 55%),
+      radial-gradient(ellipse 40% 40% at 50% 50%, oklch(0.96 0.03 340 / 0.3) 0%, transparent 70%);
+  }
+
+  /* Card glass effect */
+  .lotus-card {
+    background: oklch(var(--lotus-card) / 0.97);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+}
